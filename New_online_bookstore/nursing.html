@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore - Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Playwrite+DE+Grund:wght@100..400&display=swap"
+        rel="stylesheet">
+    <style>
+        .cart-btn {
+            background-color: #22333b;
+            width: 200px;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .cart-btn:hover {
+            background-color: #1a262d;
+        }
+
+        h3 a {
+            color: black;
+        }
+
+        .cse-row {
+            margin-top: 200px;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .cse-row a {
+            color: black;
+        }
+
+        .cse-row-2 a {
+            color: black;
+        }
+
+        .cse-row-2 {
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .cse-row-1 {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xlg ">
+        <div class="row row1 navbar-fixed-top header-1">
+            <div class="col col1 d-flex justify-content-between text-white align-items-center m-1">
+                <div class="nav-items">
+                    <a href="./index.html">
+                        <p class="fs-5"><b><i>ALAIUM<br>BOOKS</i></b><i class="fa-solid fa-book"></i></p>
+                    </a>
+                </div>
+                <div>
+                    <select id="select" onchange="location=this.value">
+                        <option value="./index.html">All</option>
+                        <option value="./business.html">Business</option>
+                        <option value="./nursing.html">Nursing</option>
+                        <option value="./cse.html">Computer Science</option>
+                        <option value="./maths.html">Mathematics</option>
+                        <option value="./science.html">Science</option>
+                        <option value="./social_science.html">Social Science</option>
+                    </select>
+                    <input type="text" placeholder="Search Here" id="search">
+                    <a href="#"><img src="https://th.bing.com/th/id/OIP.J-NC5zdHendWhPtlgsY0LgHaHa?rs=1&pid=ImgDetMain"
+                            alt="loading" id="magnify"></a>
+                </div>
+                <div class="nav-items">
+                    <p><i class="fa-solid fa-user"></i>Hello,<a href="./sign_up.html">sign up</a>/<a
+                            href="./login.html">Log
+                            in</a></p>
+                </div>
+                <div class="nav-items nav1"><a href="./complaint.html">Customer Service</a></div>
+                <div class="nav-items nav1"><a href="./complaint.html">Contact Us</a></div>
+                <div class="nav-items nav1"><a href="./india.html">Location</a></div>
+                <div class="nav-items nav1 fs-1"><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="row row2 header-2 ">
+            <div class="col col2 text-white d-flex fs-5 justify-content-between">
+                <div class="col col8">
+                    <button class="btn text-white fs-4" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions"><i
+                            class="fa-solid fa-bars fs-5"></i>All</button>
+
+                    <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1"
+                        id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                        <div class="offcanvas-header">
+                            <div class="row">
+                                <div class="col sidebar">
+                                    <h5 class="offcanvas-title text-white" id="offcanvasWithBothOptionsLabel">
+                                        <i class="fa-solid fa-user"></i>Hello,<a href="./login.html">Log In</a>
+                                    </h5>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <h3>Shop By Department!</h3>
+                            <ul>
+                                <li><a href="./business.html">Business</a></li>
+                                <li><a href="./nursing.html">Nursing</a></li>
+                                <li><a href="./cse.html">Computer Science</a></li>
+                                <li><a href="./maths.html">Mathematics</a></li>
+                                <li><a href="./science.html">Science</a></li>
+                                <li><a href="./social_science.html">Social Studies</a></li>
+                            </ul>
+                            <div class="offcanvas-body">
+                                <h3>Know More About Us!</h3>
+                                <ul>
+                                    <li><a href="./about.html">About Us</a></li>
+                                    <li><a href="./india.html">Location</a></li>
+                                    <li><a href="mailto:amvi3007@gmail.com">Email</a></li>
+                                    <li><a href="./customer.html">Customer Service</a></li>
+                                    <li><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i>My Cart</a></li>
+                                </ul>
+                                <a href="./sign_up.html"><button class="in">Sign Up</button></a>
+                                <a href="./login.html"><button class="in">Log In</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-items fs-6"><a href="./index.html">Home Page&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./complaint.html">Complaint section&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./about.html">About us<i
+                            class="fa-regular fa-face-smile"></i>&nbsp;&nbsp;&nbsp;</a></div>
+            </div>
+            <a href="./index.html"><h5 style="position: relative;left: 1350px;"><button style="background-color: #22333b;color: white;opacity: 0.85;width:100px;border-radius: 10px;">Back</button></h5></a>
+        </div>
+        <div class="row row9 cse-row cse cse-row-1 cse-row-2">
+            <div class="col col-4">
+                <img src="https://assets.openstax.org/oscms-prodcms/media/documents/clinical_nursing_skills_web_card.svg"
+                    alt="Book 1" class="img-fluid" id="cse-img">
+            </div>
+            <div class="col cse col-8">
+                <a href="./clinnursskills.html">
+                    <h2>Clinical Nursing Skills</h2><br>
+                    Usable in conjunction with any nursing fundamentals text or as a standalone resource, Taylor’s
+                    Clinical Nursing Skills is specifically designed to complement Fundamentals of Nursing: The Art and
+                    Science of Person-Centered Care, 10th Edition, giving students a consistent, seamless learning
+                    experience for superior understanding.New to this edition are NGN-style unfolding case studies,
+                    preparing you for the changes to the NCLEX exam. Written by respected nursing experts Anne Griffin
+                    Perry, Patricia A. Potter, Wendy Ostendorf, and Nancy Laplante, this trusted text is the bestselling
+                    nursing skills book on the market!<br>
+                </a>
+                <span class="price">PRICE:</span><b>$470</b></mark><br>
+                <p
+                    style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                    free delivery</p>
+                <div id="reviews">
+                    <p
+                        style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                        4.1<i class="fa-solid fa-star" id="star"></i></p>
+                    <p style="color: gray;font-size: 0.70rem;">6327 Reviews</p>
+                    <div class="cart-btn" data-id="cse1" data-title="Clinical Nursing Skills" data-price="470"
+                        data-image="https://assets.openstax.org/oscms-prodcms/media/documents/clinical_nursing_skills_web_card.svg">
+                        Add to Cart
+                    </div><br>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-4 row9 cse cse-row-2">
+                <div class="col col-4">
+                    <img src="https://assets.openstax.org/oscms-prodcms/media/documents/fundamentals_of_nursing_web_card.svg"
+                        alt="Book 2" class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <a href="./fundofnur.html">
+                        <h2>Fundamentals of Nursing</h2><br>
+                        Often accepted as one of the best books in nursing foundation, Taylor's Fundamentals of Nursing:
+                        The Art and Science of Patient-Centered Careoffers everything you need to master your knowledge
+                        and skills in the subject.The role also emphasizes ethical principles, cultural competence, and
+                        advocacy, highlighting the importance of treating patients with dignity and respect. Critical
+                        thinking and clinical judgment are crucial, enabling nurses to adapt to dynamic healthcare
+                        environments and address the complexities of patient conditions. Overall, these fundamentals
+                        equip nurses to provide holistic, compassionate care in diverse settings.<br>
+                    </a>
+                    <span class="price">PRICE:</span><b>$560</b></mark><br>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            3.9<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                    </div>
+                    <div class="cart-btn" data-id="cse2" data-title="Fundamentals of Nursing" data-price="560"
+                        data-image="https://assets.openstax.org/oscms-prodcms/media/documents/fundamentals_of_nursing_web_card.svg">
+                        Add to Cart
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row row9 mt-4 cse cse-row-2">
+                <div class="col col-4">
+                    <img src="https://assets.openstax.org/oscms-prodcms/media/documents/maternal-newborn_nursing_web_card.svg"
+                        alt="Book 1" class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <a href="./matnewnur.html">
+                        <h2>Maternal Newborn Nursing</h2><br>
+                        Maternal newborn nursing focuses on the care of women during pregnancy, childbirth, and the
+                        postpartum period, as well as the care of newborns. Continuous assessment of the mother’s and
+                        baby’s condition during labor.Understanding and respecting diverse cultural practices and
+                        beliefs related to pregnancy and childbirth.<br>
+                        <span class="price">PRICE:</span><b>$450</b></mark><br>
+                    </a>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            4.2<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">6437 Reviews</p>
+
+                        <div class="cart-btn" data-id="cse1" data-title="Maternal Newborn Nursing" data-price="450"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/maternal-newborn_nursing_web_card.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/medical-surgical_nursing_web_card.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./surgical.html">
+                            <h2>Medical Surgical Nursing</h2><br>
+                            Medical-surgical nursing is a specialized field dedicated to caring for adult patients
+                            dealing with a range of medical and surgical conditions. Nurses in this area conduct
+                            comprehensive assessments to identify patient needs, monitoring vital signs, medical
+                            histories, and physical conditions.Patient education is a critical component, especially
+                            concerning postoperative care and chronic disease management. Nurses educate patients on
+                            recovery processes, activity restrictions, and signs of potential complications, helping
+                            them navigate their health journeys more effectively.<br>
+                            <span class="price">PRICE:</span><b>$430</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.0<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">7537 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Business Ethics" data-price="430"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/medical-surgical_nursing_web_card.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/nutrition_for_nurses_web_card.svg"
+                            alt="Book 1" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./nutritfornur.html">
+                            <h2>Nutrition For Nurses</h2><br>
+                            Nutrition for nurses is crucial not only for their own health but also for their ability to
+                            educate and support patients effectively. A balanced diet that includes a variety of fruits,
+                            vegetables, whole grains, lean proteins, and healthy fats helps meet energy needs and
+                            maintain overall well-being.Meal planning plays a vital role in making healthier choices,
+                            especially during long shifts. Having portable and nutritious options, such as nuts, yogurt,
+                            or fruit, can be particularly beneficial. Practicing mindful eating can enhance the
+                            enjoyment of meals and encourage better food choices, even in the midst of a busy
+                            schedule.<br>
+                            <span class="price">PRICE:</span><b>$670</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                4.2<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">8957 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse1" data-title="Nutrition For Nurses" data-price="670"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/nutrition_for_nurses_web_card.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/pharmacology_for_nurses_web_card.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./pharmacology.html">
+                            <h2>Pharmocology for Nurses</h2><br>
+                            Pharmacology for nurses is a vital component of patient care, involving the study of how
+                            drugs interact with the body and how they can be used to treat various conditions. Nurses
+                            need a solid understanding of pharmacokinetics, which refers to how the body absorbs,
+                            distributes, metabolizes, and excretes medications.In addition to understanding drug
+                            classifications and their therapeutic uses, nurses must be adept at calculating dosages
+                            accurately. This requires attention to detail and a strong grasp of mathematical principles
+                            related to medication administration.<br>
+                            <span class="price">PRICE:</span><b>$320</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.9<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Pharmocology of Nurses" data-price="320"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/pharmacology_for_nurses_web_card.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/population_health_for_nurses_web_card.svg"
+                            alt="Book 1" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./population.html">
+                            <h2>Population for Nurses</h2><br>
+                            Population for nurses is a vital component of patient care, involving the study of how drugs
+                            interact with the body and how they can be used to treat various conditions. Nurses need a
+                            solid understanding of pharmacokinetics, which refers to how the body absorbs, distributes,
+                            metabolizes, and excretes medications.Staying current with emerging medications and changes
+                            in treatment guidelines is essential for nurses, as the field of pharmacology is continually
+                            evolving. By integrating this knowledge into their practice, nurses can provide safe,
+                            effective care and contribute to positive patient outcomes.<br>
+                        </a>
+                        <span class="price">PRICE:</span><b>$560</b></mark><br>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.9<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">2437 Reviews</p>
+                        </div>
+
+                        <div class="cart-btn" data-id="cse1" data-title="Population for Nurses" data-price="560"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/population_health_for_nurses_web_card.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 cse row9 cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/psychiatric-mental_health_nursing_web_card.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./physmentalhealthnurs.html">
+                            <h2>Psychiatric Mental Health Nursing</h2><br>
+                            Psychiatric mental health nursing focuses on the care of individuals with mental health disorders. Nurses in this field play a critical role in assessing, diagnosing, and treating patients with a range of psychological issues, from anxiety and depression to more severe conditions like schizophrenia and bipolar disorder.A fundamental aspect of psychiatric nursing is the establishment of therapeutic relationships. Building trust with patients is essential for effective communication and treatment. Nurses often use various therapeutic techniques, including active listening and empathy, to create a safe environment where patients feel comfortable expressing their thoughts and feelings.<br>
+                            <span class="price">PRICE:</span><b><i
+                                    class="fa-solid fa-indian-rupee-sign"></i>560</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.8<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">5967 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Psychiatric Mental Health Nursing" data-price="560"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/psychiatric-mental_health_nursing_web_card.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            <script>
+               
+                if (!localStorage.getItem('cart')) {
+                    localStorage.setItem('cart', JSON.stringify([]));
+                }
+
+               
+                function addToCart(id, title, price, image) {
+                    const cart = JSON.parse(localStorage.getItem('cart'));
+                    cart.push({ id, title, price, image });
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    alert('Item has been added to cart!!');
+                }
+
+             
+                const addToCartButtons = document.querySelectorAll('.cart-btn');
+                addToCartButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = button.getAttribute('data-id');
+                        const title = button.getAttribute('data-title');
+                        const price = parseFloat(button.getAttribute('data-price'));
+                        const image = button.getAttribute('data-image');
+                        addToCart(id, title, price, image);
+                    });
+                });
+
+                
+            </script>
+    <script src = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity = "sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin = "anonymous"></script>
+</body>
+
+</html>

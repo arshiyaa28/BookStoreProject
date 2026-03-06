@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body{
+            background-color: rgba(128, 128, 128, 0.158);
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+            margin-left: 15px;
+        }
+
+        .cart-item-details h5 {
+            margin-bottom: 5px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .remove-btn {
+            background-color: red;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        .cart-summary p {
+            margin-right: 20px;
+        }
+
+        .checkout-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .container{
+            border: 2px solid white;
+            background-color: white;
+            margin-top: 50px;
+            padding: 20px;
+            border-radius: 10px;
+            background-image: url(https://media.istockphoto.com/photos/shopping-cart-with-books-picture-id619078710?k=20&m=619078710&s=612x612&w=0&h=fS9Klgrb4PhfcUFZ1mYzfJYveYUMAdIJE2B28IwpbWs=);
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="my-4"><b>Your Shopping Cart<i class="fa-solid fa-cart-arrow-down"></i></b></h1>
+
+        <div id="cart-items">
+            <!-- Cart items will be dynamically injected here -->
+         </div>
+
+        <div class="cart-summary">
+            <p>Total: $<span id="total-price">0</span></p>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize cart if not exists
+        if (!localStorage.getItem('cart')) {
+            localStorage.setItem('cart', JSON.stringify([]));
+        }
+
+        // Get cart items from localStorage
+        const cart = JSON.parse(localStorage.getItem('cart'));
+        
+        const cartItemsContainer = document.getElementById('cart-items');
+        const totalPriceElement = document.getElementById('total-price');
+        const checkoutBtn = document.getElementById('checkout-btn'); // Get the checkout button
+
+        // Function to update the cart display
+        function updateCartDisplay() {
+            // Clear the existing items
+            cartItemsContainer.innerHTML = '';
+
+            let totalPrice = 0;
+
+            // Loop through each item and display it in the cart
+            cart.forEach((item, index) => {
+                totalPrice += item.price;
+
+                const cartItemDiv = document.createElement('div');
+                cartItemDiv.classList.add('cart-item');
+                cartItemDiv.innerHTML = `
+                     
+                     <div class="cart-item-details">
+                        <h5>${item.title}</h5>
+                        <p>$${item.price}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="remove-btn" data-index="${index}">Remove</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItemDiv);
+            });
+
+            // Update the total price
+            totalPriceElement.textContent = totalPrice.toFixed(2);
+        }
+
+        // Function to remove an item from the cart
+        function removeFromCart(index) {
+            cart.splice(index, 1); // Remove the item at the given index
+            localStorage.setItem('cart', JSON.stringify(cart)); // Save the updated cart
+            updateCartDisplay(); // Re-render the cart
+        }
+
+        // Add event listeners to remove buttons
+        cartItemsContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-btn')) {
+                const index = e.target.getAttribute('data-index');
+                removeFromCart(index);
+            }
+        });
+
+        // Function to handle the checkout
+        function handleCheckout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items to the cart before proceeding.");
+            } else {
+                // Save cart for checkout page
+                localStorage.setItem('checkoutCart', JSON.stringify(cart)); 
+                window.location.href = 'checkout.html'; // Redirect to the checkout page
+            }
+        }
+
+        // Add event listener to the checkout button
+        checkoutBtn.addEventListener('click', handleCheckout);
+
+        // Initial render of the cart
+        updateCartDisplay();
+    </script>
+
+</body>
+</html>
+

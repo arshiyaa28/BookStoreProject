@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        #image{
+            height: 170px;
+            width: 150px;
+        }
+        body {
+            background-color:#edf2f4 ;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sidebar {
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .content {
+            flex: 2;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #333;
+        }
+
+        .skills ul,
+        .education ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .skills ul li,
+        .education ul li {
+            margin-bottom: 10px;
+        }
+
+        .job-title {
+            font-weight: bold;
+        }
+
+        .job-duration {
+            font-style: italic;
+            color: gray;
+        }
+
+        .skill-indicator {
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            height: 10px;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: #76c7c0;
+
+            border-radius: 5px;
+        }
+        a{
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="./about.html"><i class="fa-solid fa-arrow-left"></i>Back</a>
+        <div class="header">
+            <div class="info">
+                <h1>Arshiya</h1>
+                <p>Email: arshiya@gmail.com</p>
+                <p>Phone: +7893 456 789</p>
+            </div>
+            <div class="photo">
+
+                <img src="https://img.freepik.com/premium-photo/cute-student-with-natural-soft-skin_960039-21.jpg" alt="Profile Photo" id="image">
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <div class="sidebar">
+
+                <div class="skills">
+                    <h2 class="section-title">Skills</h2>
+                    <ul>
+                        <li>
+                            HTML & CSS
+                            <div class="skill-indicator">
+                                <div class="skill-level" style="width: 90%;"></div>
+                            </div>
+                        </li>
+                        <li>
+                            JavaScript
+                            <div class="skill-indicator">
+                                <div class="skill-level" style="width: 80%;"></div>
+
+                            </div>
+                        </li>
+                        <li>
+                            Python
+                            <div class="skill-indicator">
+                                <div class="skill-level" style="width: 60%;"></div>
+
+                            </div>
+                        </li>
+                        <li>
+                            Java Script
+                            <div class="skill-indicator">
+                                <div class="skill-level" style="width: 20%;"></div>
+                                </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="education">
+                    <h2 class="section-title">Education</h2>
+                    <ul>
+                        <li>Currently doing Engineering in Cse-AI / 1st year<br>
+                        <b>University name:</b>Chitkara University</li>
+                        <li><b>School name:</b>BCM Arya model sr. sec. school</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content">
+
+                <div class="experience">
+                    <h2 class="section-title">About</h2>
+                    <p>Hi, I'm Arshiya, a tech enthusiast passionate about harnessing the power of Artificial Intelligence to drive innovation. With a solid academic background from BCM Arya Model Sen Sec School, I'm currently pursuing my Bachelor of engineering in Computer Science in Artificial Intelligence at Chitkara University. I'm eager to explore the vast possibilities of AI and collaborate with like-minded individuals to create cutting-edge solutions.</p>
+                    <div class="job">
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

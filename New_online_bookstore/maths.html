@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore - Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Playwrite+DE+Grund:wght@100..400&display=swap"
+        rel="stylesheet">
+    <style>
+        .cart-btn {
+            background-color: #22333b;
+            width: 200px;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .cart-btn:hover {
+            background-color: #1a262d;
+        }
+
+        h3 a {
+            color: black;
+        }
+
+        .cse-row {
+            margin-top: 200px;
+            margin-left: 5px;
+            margin-right: 5px;
+            /* animation:box 1s 1 forwards; */
+        }
+
+        .cse-row a {
+            color: black;
+        }
+
+        .cse-row-2 a {
+            color: black;
+        }
+
+        .cse-row-2 {
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .cse-row-1 {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xlg ">
+        <div class="row row1 navbar-fixed-top header-1">
+            <div class="col col1 d-flex justify-content-between text-white align-items-center m-1">
+                <div class="nav-items">
+                    <a href="./index.html">
+                        <p class="fs-5"><b><i>ALAIUM<br>BOOKS</i></b><i class="fa-solid fa-book"></i></p>
+                    </a>
+                </div>
+                <div>
+                    <select id="select" onchange="location=this.value">
+                        <option value="./index.html">All</option>
+                        <option value="./business.html">Business</option>
+                        <option value="./nursing.html">Nursing</option>
+                        <option value="./cse.html">Computer Science</option>
+                        <option value="./maths.html">Mathematics</option>
+                        <option value="./science.html">Science</option>
+                        <option value="./social_science.html">Social Science</option>
+                    </select>
+                    <input type="text" placeholder="Search Here" id="search">
+                    <a href="#"><img src="https://th.bing.com/th/id/OIP.J-NC5zdHendWhPtlgsY0LgHaHa?rs=1&pid=ImgDetMain"
+                            alt="loading" id="magnify"></a>
+                </div>
+                <div class="nav-items">
+                    <p><i class="fa-solid fa-user"></i>Hello,<a href="./sign_up.html">sign up</a>/<a
+                            href="./login.html">Log
+                            in</a></p>
+                </div>
+                <div class="nav-items nav1"><a href="">Customer Service</a></div>
+                <div class="nav-items nav1"><a href="">Contact Us</a></div>
+                <div class="nav-items nav1"><a href="">Location</a></div>
+                <div class="nav-items nav1 fs-1"><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="row row2 header-2 ">
+            <div class="col col2 text-white d-flex fs-5 justify-content-between">
+                <div class="col col8">
+                    <button class="btn text-white fs-4" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions"><i
+                            class="fa-solid fa-bars fs-5"></i>All</button>
+
+                    <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1"
+                        id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                        <div class="offcanvas-header">
+                            <div class="row">
+                                <div class="col sidebar">
+                                    <h5 class="offcanvas-title text-white" id="offcanvasWithBothOptionsLabel">
+                                        <i class="fa-solid fa-user"></i>Hello,<a href="./login.html">Log In</a>
+                                    </h5>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <h3>Shop By Department!</h3>
+                            <ul>
+                                <li><a href="./business.html">Business</a></li>
+                                <li><a href="./nursing.html">Nursing</a></li>
+                                <li><a href="./cse.html">Computer Science</a></li>
+                                <li><a href="./maths.html">Mathematics</a></li>
+                                <li><a href="./science.html">Science</a></li>
+                                <li><a href="./social_science.html">Social Studies</a></li>
+                            </ul>
+                            <div class="offcanvas-body">
+                                <h3>Know More About Us!</h3>
+                                <ul>
+                                    <li><a href="./about.html">About Us</a></li>
+                                    <li><a href="./loaction.html">Location</a></li>
+                                    <li><a href="mailto:amvi3007@gmail.com">Email</a></li>
+                                    <li><a href="./customer.html">Customer Service</a></li>
+                                    <li><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i>My Cart</a></li>
+                                </ul>
+                                <a href="./sign_up.html"><button class="in">Sign Up</button></a>
+                                <a href="./login.html"><button class="in">Log In</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-items fs-6"><a href="">Home Page&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href=".">Complaint section&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./about.html">About us<i
+                            class="fa-regular fa-face-smile"></i>&nbsp;&nbsp;&nbsp;</a></div>
+            </div>
+            <a href="./index.html"><h5 style="position: relative;left: 1350px;"><button style="background-color: #22333b;color: white;opacity: 0.85;width:100px;border-radius: 10px;">Back</button></h5></a>
+        </div>
+        <div class="row row9 cse-row cse cse-row-1 cse-row-2">
+            <div class="col col-4">
+                <img src="https://assets.openstax.org/oscms-prodcms/media/documents/algebra_trigonometry_2e.svg"
+                    alt="Book 1" class="img-fluid" id="cse-img">
+            </div>
+            <div class="col cse col-8">
+                <a href="./algndtrigno.html">
+                    <h2>Algebra and Trignometry</h2><br>
+                    Algebra and Trigonometry" is a popular textbook often used in college-level courses. Several authors
+                    have contributed to various editions of this book. One of the most well-known versions is by Michael
+                    Sullivan, who is recognized for his clear explanations and structured approach to
+                    problem-solving.These texts typically cover fundamental concepts in algebra, such as equations,
+                    inequalities, functions, and polynomial expressions, as well as trigonometric functions, identities,
+                    and applications.<br>
+                </a>
+                <span class="price">PRICE:</span><b>$470</b></mark><br>
+                <p
+                    style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                    free delivery</p>
+                <div id="reviews">
+                    <p
+                        style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                        4.1<i class="fa-solid fa-star" id="star"></i></p>
+                    <p style="color: gray;font-size: 0.70rem;">6327 Reviews</p>
+                    <div class="cart-btn" data-id="cse1" data-title="Algebra and Trignometry" data-price="470"
+                        data-image="https://assets.openstax.org/oscms-prodcms/media/documents/algebra_trigonometry_2e.svg">
+                        Add to Cart
+                    </div><br>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-4 row9 cse cse-row-2">
+                <div class="col col-4">
+                    <img src="https://assets.openstax.org/oscms-prodcms/media/documents/calculus-v1.svg" alt="Book 2"
+                        class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <a href="./calvol1.html">
+                        <h2>Calculus Volume 1</h2><br>
+                        Calculus is a branch of mathematics focused on understanding change and motion through the
+                        concepts of derivatives and integrals. Derivatives measure how a function changes as its input
+                        changes, providing insight into rates of change and slopes of curves. This concept is
+                        fundamental in various applications, from physics to economics, allowing us to analyze
+                        everything from velocity to cost efficiency.Integrals, on the other hand, represent the
+                        accumulation of quantities, such as area under a curve or total distance traveled over time. The
+                        Fundamental Theorem of Calculus connects these two concepts, showing that differentiation and
+                        integration are inverse processes. Together, they form the backbone of many scientific and
+                        engineering principles, enabling us to model and solve complex problems in a wide range of
+                        fields.<br>
+                    </a>
+                    <span class="price">PRICE:</span><b>$550</b></mark><br>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            3.9<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                    </div>
+                    <div class="cart-btn" data-id="cse2"
+                        data-title="Principles of Accounting ,volume2 : Managerial Accounting" data-price="550"
+                        data-image="https://assets.openstax.org/oscms-prodcms/media/documents/calculus-v1.svg">
+                        Add to Cart
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row row9 mt-4 cse cse-row-2">
+                <div class="col col-4">
+                    <img src="https://assets.openstax.org/oscms-prodcms/media/documents/calculus-v2.svg" alt="Book 1"
+                        class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <a href="./calvol2.html">
+                        <h2>Calculus Volume 2</h2><br>
+                        Calculus is a branch of mathematics focused on understanding change and motion through the
+                        concepts of derivatives and integrals. Derivatives measure how a function changes as its input
+                        changes, providing insight into rates of change and slopes of curves. This concept is
+                        fundamental in various applications, from physics to economics, allowing us to analyze
+                        everything from velocity to cost efficiency.Integrals, on the other hand, represent the
+                        accumulation of quantities, such as area under a curve or total distance traveled over time. The
+                        Fundamental Theorem of Calculus connects these two concepts, showing that differentiation and
+                        integration are inverse processes. Together, they form the backbone of many scientific and
+                        engineering principles, enabling us to model and solve complex problems in a wide range of
+                        fields.<br>
+                        <span class="price">PRICE:</span><b>$550</b></mark><br>
+                    </a>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            4.2<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">6437 Reviews</p>
+
+                        <div class="cart-btn" data-id="cse1" data-title="Calculus Volume 2" data-price="550"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/calculus-v2.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/calculus-v3.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./calvol3.html">
+                            <h2>Calculus Volume 3</h2><br>
+                            Calculus is a branch of mathematics focused on understanding change and motion through the
+                            concepts of derivatives and integrals. Derivatives measure how a function changes as its
+                            input changes, providing insight into rates of change and slopes of curves. This concept is
+                            fundamental in various applications, from physics to economics, allowing us to analyze
+                            everything from velocity to cost efficiency.Integrals, on the other hand, represent the
+                            accumulation of quantities, such as area under a curve or total distance traveled over time.
+                            The Fundamental Theorem of Calculus connects these two concepts, showing that
+                            differentiation and integration are inverse processes. Together, they form the backbone of
+                            many scientific and engineering principles, enabling us to model and solve complex problems
+                            in a wide range of fields.<br>
+                            <span class="price">PRICE:</span><b>$550</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.0<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">7537 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Calculus Volume 3" data-price="550"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/calculus-v3.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/college_algebra_2e_web_card.svg"
+                            alt="Book 1" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./colalg.html">
+                            <h2>College Algebra</h2><br>
+                            College Algebra" is a widely used textbook that serves as an introduction to algebra
+                            concepts necessary for higher-level mathematics. One of the most notable authors is Michael
+                            Sullivan, whose books are known for their clarity and structured approach, making complex
+                            topics more accessible for students.The primary goal of a college algebra textbook is to
+                            provide students with a solid understanding of algebraic concepts and techniques that are
+                            foundational for higher-level mathematics courses and various applications in science,
+                            engineering, economics, and everyday problem-solving.<br>
+                            <span class="price">PRICE:</span><b>$540</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                4.2<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">8957 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse1" data-title="College Algebra" data-price="540"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/college_algebra_2e_web_card.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/precalculus_2e.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./precal.html">
+                            <h2>PreCalculus</h2><br>
+                            Precalculus textbooks are designed to prepare students for calculus by covering essential
+                            algebraic and trigonometric concepts. These books typically provide a comprehensive review
+                            of topics needed for a solid understanding of calculus.Precalculus textbooks serve as a
+                            crucial resource for students, helping them build a strong foundation in algebra and
+                            trigonometry in preparation for calculus.Precalculus serves as a foundational course that
+                            prepares students for the study of calculus by covering essential mathematical concepts. It
+                            typically includes topics such as functions, polynomials, rational expressions, exponential
+                            and logarithmic functions, trigonometry, and sequences and series.<br>
+                            <span class="price">PRICE:</span><b>$560</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.9<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="PreCalculus" data-price="560"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/precalculus_2e.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/college_algebra_with_corequisite_support_2e.svg"
+                            alt="Book 1" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./colalgebra_req.html">
+                            <h2>College Algebra with Corequisite Support</h2><br>
+                            College Algebra with Corequisite Support" is designed for students who may need additional
+                            help to succeed in college algebra courses. This format provides integrated support to help
+                            students build foundational skills while learning college-level algebra concepts.These texts
+                            cover limits, derivatives, integrals, and their applications, providing a comprehensive
+                            introduction to calculus for students.The integrated support structure encourages active
+                            learning and collaboration, helping students develop problem-solving skills and confidence
+                            in their abilities. By addressing gaps in understanding alongside the standard curriculum,
+                            this approach aims to enhance student success in algebra and prepare them for subsequent
+                            courses, including calculus and other advanced mathematics.<br>
+                        </a>
+                        <span class="price">PRICE:</span><b>$540</b></mark><br>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.9<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">2437 Reviews</p>
+                        </div>
+
+                        <div class="cart-btn" data-id="cse1" data-title="College Algebra with Corequisite Support"
+                            data-price="540"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/college_algebra_with_corequisite_support_2e.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+            <script>
+               
+                if (!localStorage.getItem('cart')) {
+                    localStorage.setItem('cart', JSON.stringify([]));
+                }
+
+               
+                function addToCart(id, title, price, image) {
+                    const cart = JSON.parse(localStorage.getItem('cart'));
+                    cart.push({ id, title, price, image });
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    alert('Item has been added to cart!!');
+                }
+
+               
+                const addToCartButtons = document.querySelectorAll('.cart-btn');
+                addToCartButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = button.getAttribute('data-id');
+                        const title = button.getAttribute('data-title');
+                        const price = parseFloat(button.getAttribute('data-price'));
+                        const image = button.getAttribute('data-image');
+                        addToCart(id, title, price, image);
+                    });
+                });
+
+             
+            </script>
+            <script  src = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity = "sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin = "anonymous"></script>
+
+</body>
+
+</html>

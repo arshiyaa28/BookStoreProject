@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore - Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Playwrite+DE+Grund:wght@100..400&display=swap"
+        rel="stylesheet">
+    <style>
+        .cart-btn {
+            background-color: #22333b;
+            width: 200px;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .cart-btn:hover {
+            background-color: #1a262d;
+        }
+
+        h3 a {
+            color: black;
+        }
+
+        .cse-row {
+            margin-top: 200px;
+            margin-left: 5px;
+            margin-right: 5px;
+            /* animation:box 1s 1 forwards; */
+        }
+
+        .cse-row a {
+            color: black;
+        }
+
+        .cse-row-2 a {
+            color: black;
+        }
+
+        .cse-row-2 {
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xlg ">
+        <div class="row row1 navbar-fixed-top header-1">
+            <div class="col col1 d-flex justify-content-between text-white align-items-center m-1">
+                <div class="nav-items">
+                    <a href="./index.html">
+                        <p class="fs-5"><b><i>ALAIUM<br>BOOKS</i></b><i class="fa-solid fa-book"></i></p>
+                    </a>
+                </div>
+                <div>
+                    <select id="select" onchange="location=this.value">
+                        <option value="./index.html">All</option>
+                        <option value="./business.html">Business</option>
+                        <option value="./nursing.html">Nursing</option>
+                        <option value="./cse.html">Computer Science</option>
+                        <option value="./maths.html">Mathematics</option>
+                        <option value="./science.html">Science</option>
+                        <option value="./social_science.html">Social Science</option>
+                    </select>
+                    <input type="text" placeholder="Search Here" id="search">
+                    <a href="#"><img src="https://th.bing.com/th/id/OIP.J-NC5zdHendWhPtlgsY0LgHaHa?rs=1&pid=ImgDetMain"
+                            alt="loading" id="magnify"></a>
+                </div>
+                <div class="nav-items">
+                    <p><i class="fa-solid fa-user"></i>Hello,<a href="./sign_up.html">sign up</a>/<a
+                            href="./login.html">Log
+                            in</a></p>
+                </div>
+                <div class="nav-items nav1"><a href="./complaint.html">Customer Service</a></div>
+                <div class="nav-items nav1"><a href="./complaint.html">Contact Us</a></div>
+                <div class="nav-items nav1"><a href="./india.html">Location</a></div>
+                <div class="nav-items nav1 fs-1"><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="row row2 header-2 ">
+            <div class="col col2 text-white d-flex fs-5 justify-content-between">
+                <div class="col col8">
+                    <button class="btn text-white fs-4" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions"><i
+                            class="fa-solid fa-bars fs-5"></i>All</button>
+
+                    <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1"
+                        id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                        <div class="offcanvas-header">
+                            <div class="row">
+                                <div class="col sidebar">
+                                    <h5 class="offcanvas-title text-white" id="offcanvasWithBothOptionsLabel">
+                                        <i class="fa-solid fa-user"></i>Hello,<a href="./login.html">Log In</a>
+                                    </h5>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <h3>Shop By Department!</h3>
+                            <ul>
+                                <li><a href="./business.html">Business</a></li>
+                                <li><a href="./nursing.html">Nursing</a></li>
+                                <li><a href="./cse.html">Computer Science</a></li>
+                                <li><a href="./maths.html">Mathematics</a></li>
+                                <li><a href="./science.html">Science</a></li>
+                                <li><a href="./social_science.html">Social Studies</a></li>
+                            </ul>
+                            <div class="offcanvas-body">
+                                <h3>Know More About Us!</h3>
+                                <ul>
+                                    <li><a href="./about.html">About Us</a></li>
+                                    <li><a href="./india.html">Location</a></li>
+                                    <li><a href="mailto:amvi3007@gmail.com">Email</a></li>
+                                    <li><a href="./customer.html">Customer Service</a></li>
+                                    <li><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i>My Cart</a></li>
+                                </ul>
+                                <a href="./sign_up.html"><button class="in">Sign Up</button></a>
+                                <a href="./login.html"><button class="in">Log In</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-items fs-6"><a href="./index.html">Home Page&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./complaint.html">Complaint section&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./about.html">About us<i
+                            class="fa-regular fa-face-smile"></i>&nbsp;&nbsp;&nbsp;</a></div>
+            </div>
+            <a href="./index.html"><h5 style="position: relative;left: 0px;"><button style="background-color: #22333b;color: white;opacity: 0.85;width:100px;border-radius: 10px;height:25px ;text-align:center">Back</button></h5></a>
+        </div>
+        <div class="row row9 cse-row cse-row-1">
+            <div class="col col-4">
+                <img src="https://news.rice.edu/sites/g/files/bxs2656/files/inline-images/WSaS%20image[25]%20copy_3.jpeg"
+                    alt="Book 1" class="img-fluid" id="cse-img">
+            </div>
+            <div class="col cse col-8">
+                <a href="./cse1.html">
+                    <h2 class="mt-3">Workplace Software And Skills</h2><br>
+                    Workplace Software and Skills is designed to flexibly support a range of courses covering computer
+                    literacy, Microsoft Office, and Google Suite applications. The textbook covers both hard and soft
+                    skills that are applicable to a broad range of academic majors and careers. Chapters combine studio
+                    learning and guided practice with scaffolded activities designed to reinforce a student's ability to
+                    perform higher-order tasks independently <br>
+                </a>
+                <span class="price">PRICE:</span><b>$670</b></mark><br>
+                <p
+                    style="background-color: rgba(118, 118, 145, 0.267);border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                    free delivery</p>
+                <div id="reviews">
+                    <p
+                        style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                        4.1<i class="fa-solid fa-star" id="star"></i></p>
+                    <p style="color: gray;font-size: 0.70rem;">6327 Reviews</p>
+                    <br>
+                    <div class="cart-btn" data-id="cse1" data-title="Workplace Software And Skills" data-price="670"
+                        data-image="https://news.rice.edu/sites/g/files/bxs2656/files/inline-images/WSaS%20image[25]%20copy_3.jpeg">
+                        Add to Cart
+                    </div><br>
+                </div>
+            </div>
+            <hr>
+
+            <div class="row mt-4  row9 cse-row cse-row-1">
+                <div class="col col-4">
+                    <img src="https://images.openstax.org/apps/image-cdn/v1/assets.openstax.org/f=webp,w=400,h=400/oscms-prodcms/media/original_images/introduction_to_python_programming_1.jpg"
+                        alt="Book 2" class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <h2>Introduction to Python Programming</h2>
+                    <a href="./cse2.html">
+                        <h2 class="mt-3">Python</h2><br>
+                        Introduction to Python Programming provides a comprehensive foundation in programming concepts
+                        and
+                        skills, and it is aligned to the scope of most introductory courses. A wide array of scenarios,
+                        contexts, and problems reflect programming applications in many disciplines and careers. The
+                        offering is suitable for a diverse learner audience, including those pursuing computer science,
+                        business, science, social science, statistics, data science, and related areas of study and
+                        employment.<br>
+                    </a>
+                    <span class="price">PRICE:</span><b>$250</b></mark><br>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            3.9<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                    </div>
+                    <div class="cart-btn" data-id="cse2" data-title="Introduction to Python Programming"
+                        data-price="250"
+                        data-image="https://images.openstax.org/apps/image-cdn/v1/assets.openstax.org/f=webp,w=400,h=400/oscms-prodcms/media/original_images/introduction_to_python_programming_1.jpg">
+                        Add to Cart
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+    <script>
+       
+        if (!localStorage.getItem('cart')) {
+            localStorage.setItem('cart', JSON.stringify([]));
+        }
+
+      
+        function addToCart(id, title, price, image) {
+            const cart = JSON.parse(localStorage.getItem('cart'));
+            cart.push({ id, title, price, image });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('Item has been added to cart!!');
+        }
+
+        const addToCartButtons = document.querySelectorAll('.cart-btn');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const id = button.getAttribute('data-id');
+                const title = button.getAttribute('data-title');
+                const price = parseFloat(button.getAttribute('data-price'));
+                const image = button.getAttribute('data-image');
+                addToCart(id, title, price, image);
+            });
+        });
+
+    </script>
+<script src = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+integrity = "sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+crossorigin = "anonymous"></script>
+</body>
+
+</html>

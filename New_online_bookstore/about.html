@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Online Bookstore</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7fb;
+            color: #333;
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #22333b, rgba(255, 192, 203, 0.68));
+            padding: 100px 0;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .team-container {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 40px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            background-color: #fff;
+            border-radius: 20px;
+            width: 300px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            overflow: hidden;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            text-transform: capitalize;
+            position: relative;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+        }
+
+        .team-member:hover img {
+            transform: scale(1.1);
+        }
+
+        .team-member .content {
+            margin-top: 15px;
+        }
+
+        .team-member h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .team-member p {
+            font-size: 1.1rem;
+            color: #777;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .team-member button {
+            background-color: #22333b;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .team-member button:hover {
+            background-color: #e52e71;
+            transform: scale(1.05);
+        }
+
+        .team-member .social-icons {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #777;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #ff8a00;
+        }
+
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        .team-container {
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .team-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .team-member {
+                width: 80%;
+                margin-bottom: 30px;
+            }
+        }
+        .button {
+  background-color: #22333b;
+  color: white;
+  opacity: 0.85;
+  width: 100px;
+  border-radius: 10px;
+  padding: 12px 20px;  /* Added padding for better appearance */
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+  background-color: #e52e71;
+  transform: scale(1.05);
+}
+
+@media(max-width: 760px) {
+  .button {
+    position: relative;
+    left: 0px;  /* Adjust the button position on smaller screens */
+    width: auto; /* Let the button width adjust based on its content */
+  }
+}
+
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Meet Our Team</h1>
+        <p>We are a passionate group of book lovers committed to curating the best reading experience for you!</p>
+    </header>
+    <a href="./index.html"><h5 style="position: relative;left: 0px;"><button style="background-color: #22333b;color: white;opacity: 0.85;width:100px">Back</button></h5></a>
+    <div class="team-container">
+        <div class="team-member">
+            <img src="https://img.freepik.com/premium-photo/cute-student-with-natural-soft-skin_960039-23.jpg"
+                alt="Amvi">
+            <div class="content">
+                <h3>Amvi</h3>
+                <p>Student of Chitkara University</p>
+                <p>Amvi is the visionary behind our bookstore's success. His passion for books drives us to bring you
+                    the best reads.</p>
+                <button onclick="window.location.href='amvi.html'">Know More</button>
+                <div class="social-icons">
+                    <a href="./amvi.html" target="_blank">🔗</a>
+                    <a href="#" target="_blank">💬</a>
+                    <a href="mailto:amvi@gmail.com" target="_blank">📧</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <img src="https://img.freepik.com/premium-photo/japonese-girl_961280-231.jpg" alt="Mudita">
+            <div class="content">
+                <h3>Mudita</h3>
+                <p>Student of Chitkara University</p>
+                <p>Mudita's innovative marketing strategies help us stay ahead of the curve. She leads our efforts to
+                    engage with our community of book lovers around the globe.</p>
+                <button onclick="window.location.href='mudita.html'">Know More</button>
+                <div class="social-icons">
+                    <a href="./mudita.html" target="_blank">🔗</a>
+                    <a href="#" target="_blank">💬</a>
+                    <a href="mailto:mudita@gmail.com" target="_blank">📧</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <img src="https://img.freepik.com/premium-photo/cute-student-with-natural-soft-skin_960039-21.jpg"
+                alt="Arshiya">
+            <div class="content">
+                <h3>Arshiya</h3>
+                <p>Student of Chitkara University</p>
+                <p>Arshiya curates our product list, ensuring we have the latest and greatest books. He's dedicated to
+                    making sure you find your next favorite read.</p>
+                <button onclick="window.location.href='arshiya.html'">Know More</button>
+                <div class="social-icons">
+                    <a href="./arshiya.html" target="_blank">🔗</a>
+                    <a href="#" target="_blank">💬</a>
+                    <a href="mailto:arshiya@gmail.com" target="_blank">📧</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

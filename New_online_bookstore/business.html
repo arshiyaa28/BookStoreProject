@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore - Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Playwrite+DE+Grund:wght@100..400&display=swap"
+        rel="stylesheet">
+        <script src = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity = "sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin = "anonymous"></script>
+    <style>
+        .cart-btn {
+            background-color: #22333b;
+            width: 200px;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .cart-btn:hover {
+            background-color: #1a262d;
+        }
+
+        h3 a {
+            color: black;
+        }
+
+        .cse-row {
+            margin-top: 200px;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .cse-row a {
+            color: black;
+        }
+
+        .cse-row-2 a {
+            color: black;
+        }
+
+        .cse-row-2 {
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .cse-row-1 {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xlg ">
+        <div class="row row1 navbar-fixed-top header-1">
+            <div class="col col1 d-flex justify-content-between text-white align-items-center m-1">
+                <div class="nav-items">
+                    <a href="./index.html">
+                        <p class="fs-5"><b><i>ALAIUM<br>BOOKS</i></b><i class="fa-solid fa-book"></i></p>
+                    </a>
+                </div>
+                <div>
+                    <select id="select" onchange="location=this.value">
+                        <option value="./index.html">All</option>
+                        <option value="./business.html">Business</option>
+                        <option value="./nursing.html">Nursing</option>
+                        <option value="./cse.html">Computer Science</option>
+                        <option value="./maths.html">Mathematics</option>
+                        <option value="./science.html">Science</option>
+                        <option value="./social_science.html">Social Science</option>
+                    </select>
+                    <input type="text" placeholder="Search Here" id="search">
+                    <a href="#"><img src="https://th.bing.com/th/id/OIP.J-NC5zdHendWhPtlgsY0LgHaHa?rs=1&pid=ImgDetMain"
+                            alt="loading" id="magnify"></a>
+                </div>
+                <div class="nav-items">
+                    <p><i class="fa-solid fa-user"></i>Hello,<a href="./sign_up.html">sign up</a>/<a
+                            href="./login.html">Log
+                            in</a></p>
+                </div>
+                <div class="nav-items nav1"><a href="">Customer Service</a></div>
+                <div class="nav-items nav1"><a href="">Contact Us</a></div>
+                <div class="nav-items nav1"><a href="">Location</a></div>
+                <div class="nav-items nav1 fs-1"><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="row row2 header-2 ">
+            <div class="col col2 text-white d-flex fs-5 justify-content-between">
+                <div class="col col8">
+                    <button class="btn text-white fs-4" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions"><i
+                            class="fa-solid fa-bars fs-5"></i>All</button>
+
+                    <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1"
+                        id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                        <div class="offcanvas-header">
+                            <div class="row">
+                                <div class="col sidebar">
+                                    <h5 class="offcanvas-title text-white" id="offcanvasWithBothOptionsLabel">
+                                        <i class="fa-solid fa-user"></i>Hello,<a href="./login.html">Log In</a>
+                                    </h5>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <h3>Shop By Department!</h3>
+                            <ul>
+                                <li><a href="./business.html">Business</a></li>
+                                <li><a href="./nursing.html">Nursing</a></li>
+                                <li><a href="./cse.html">Computer Science</a></li>
+                                <li><a href="./maths.html">Mathematics</a></li>
+                                <li><a href="./science.html">Science</a></li>
+                                <li><a href="./social_science.html">Social Studies</a></li>
+                            </ul>
+                            <div class="offcanvas-body">
+                                <h3>Know More About Us!</h3>
+                                <ul>
+                                    <li><a href="./about.html">About Us</a></li>
+                                    <li><a href="./india.html">Location</a></li>
+                                    <li><a href="mailto:amvi3007@gmail.com">Email</a></li>
+                                    <li><a href="./customer.html">Customer Service</a></li>
+                                    <li><a href="./cart--.html"><i class="fa-solid fa-cart-shopping"></i>My Cart</a></li>
+                                </ul>
+                                <a href="./sign_up.html"><button class="in">Sign Up</button></a>
+                                <a href="./login.html"><button class="in">Log In</button></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-items fs-6"><a href="./index.html">Home Page&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./complaint.html">Complaint section&nbsp;&nbsp;&nbsp;</a></div>
+                <div class="nav-items fs-6"><a href="./about.html">About us<i
+                            class="fa-regular fa-face-smile"></i>&nbsp;&nbsp;&nbsp;</a></div>
+            </div>
+            <a href="./index.html"><h5 style="position: relative;left: 0px;"><button style="background-color: #22333b;color: white;opacity: 0.85;width:100px;border-radius: 10px; height:25px ;text-align:center">Back</button></h5></a>
+        </div>
+        <div class="row row9 cse-row cse cse-row-1 cse-row-2">
+            <div class="col col-4">
+                <img src="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_acounting_volume_1_book_card.svg"
+                    alt="Book 1" class="img-fluid" id="cse-img">
+            </div>
+            <div class="col cse col-8">
+                <a href="./accvol1.html">
+                    <h2>Principles of Accounting ,volume1 : Financial Accounting</h2><br>
+                    Financial accounting is a branch of accounting that focuses on recording, summarizing, and reporting
+                    financial transactions
+                    over a specific period. It aims to provide a clear and accurate picture of a company's financial
+                    health to external stakeholders,
+                    such as investors, creditors, regulators, and the general public.William R. Scott's "Financial
+                    Accounting Theory"
+                    explores the theoretical foundations of the field, while Maire Loughran's "Financial Accounting for
+                    Dummies" simplifies concepts for beginners. Mike Piper’s "Accounting Made Simple" breaks down
+                    accounting principles in an accessible format for small business owners and students.<br>
+                </a>
+                <span class="price">PRICE:</span><b>$550</b></mark><br>
+                <p
+                    style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                    free delivery</p>
+                <div id="reviews">
+                    <p
+                        style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                        4.1<i class="fa-solid fa-star" id="star"></i></p>
+                    <p style="color: gray;font-size: 0.70rem;">6327 Reviews</p>
+                    <div class="cart-btn" data-id="cse1"
+                        data-title="Principles of Accounting ,volume1 : Financial Accounting" data-price="550"
+                        data-image="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_acounting_volume_1_book_card.svg">
+                        Add to Cart
+                    </div><br>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-4 row9 cse cse-row-2">
+                <div class="col col-4">
+                    <img src="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_acounting_volume_2_book_card_Vu9ykSz.svg"
+                        alt="Book 2" class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <a href="./accvol2.html">
+                        <h2>Principles of Accounting ,volume2 : Managerial Accounting</h2><br>
+                        Managerial accounting, also known as management accounting, focuses on providing information to
+                        internal stakeholders—such as managers and executives—to aid in decision-making, planning, and
+                        controlling operations. Unlike financial accounting, which is primarily concerned with reporting
+                        financial information<br>
+                    </a>
+                    <span class="price">PRICE:</span><b>$440</b></mark><br>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            3.9<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                    </div>
+                    <div class="cart-btn" data-id="cse2"
+                        data-title="Principles of Accounting ,volume2 : Managerial Accounting" data-price="440"
+                        data-image="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_acounting_volume_2_book_card_Vu9ykSz.svg">
+                        Add to Cart
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="row row9 mt-4 cse cse-row-2">
+                <div class="col col-4">
+                    <img src="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_finance.svg"
+                        alt="Book 1" class="img-fluid" id="cse-img">
+                </div>
+                <div class="col cse col-8">
+                    <a href="./prinoffinan.html">
+                        <h2>Principle of Finance</h2><br>
+                        Finance is the field that deals with the management, creation, and study of money, investments,
+                        and
+                        other financial instruments. It encompasses a broad range of activities, from personal finance
+                        to
+                        corporate finance and public finance, focusing on how individuals, businesses, and governments
+                        acquire
+                        and manage their financial resources.<br>
+                        <span class="price">PRICE:</span><b>$750</b></mark><br>
+                    </a>
+                    <p
+                        style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                        free delivery</p>
+                    <div id="reviews">
+                        <p
+                            style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                            4.2<i class="fa-solid fa-star" id="star"></i></p>
+                        <p style="color: gray;font-size: 0.70rem;">6437 Reviews</p>
+
+                        <div class="cart-btn" data-id="cse1" data-title="Principle of Finance" data-price="750"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_finance.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/business_ethics_card.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./busthics.html">
+                            <h2>Business Ethics</h2><br>
+                            Business Ethics is the branch of mathematics that deals with the collection, analysis,
+                            interpretation,
+                            presentation, and organization of data. It provides tools and methodologies for making
+                            informed
+                            decisions
+                            based on quantitative information<br>
+                            <span class="price">PRICE:</span><b>$590</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.0<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">7537 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Business Ethics" data-price="590"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/business_ethics_card.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/introductory_business_statistics_2e_web_card.svg"
+                            alt="Book 1" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./introbusstats2e.html">
+                            <h2>Introductory Business statistics 2e</h2><br>
+                            Statistics is the branch of mathematics that deals with the collection, analysis,
+                            interpretation,
+                            presentation, and organization of data. It provides tools and methodologies for making
+                            informed
+                            decisions
+                            based on quantitative information<br>
+                            <span class="price">PRICE:</span><b>$350</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                4.2<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">8957 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse1" data-title="Introductory Business statistics 2e"
+                            data-price="350"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/introductory_business_statistics_2e_web_card.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_management_book_card.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./management.html">
+                            <h2>Principles of Management</h2><br>
+                            Business management is the process of planning, organizing, leading, and controlling an
+                            organization's
+                            resources to achieve specific goals. It involves setting objectives and determining the best
+                            ways to
+                            reach
+                            them, arranging resources effectively, motivating and guiding employees, and monitoring
+                            progress
+                            to
+                            ensure
+                            success. This discipline encompasses various areas, including strategic management,
+                            operations,
+                            finance,
+                            human resources, and marketing<br>
+                            <span class="price">PRICE:</span><b>$270</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.9<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">9437 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Principles of Management" data-price="270"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/principles_of_management_book_card.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row row9 cse cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/principles.marketing.web.card.svg"
+                            alt="Book 1" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./market.html">
+                            <h2>Principles of Marketing</h2><br>
+                            Marketing is the process of promoting, selling, and distributing a product or service. It
+                            involves
+                            understanding customer needs, creating value, and building strong relationships with
+                            consumers.
+                            Key
+                            components of marketing include market research, branding, advertising, sales strategies,
+                            and
+                            customer
+                            service.<br>
+                        </a>
+                        <span class="price">PRICE:</span><b>$360</b></mark><br>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.9<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">2437 Reviews</p>
+                        </div>
+
+                        <div class="cart-btn" data-id="cse1" data-title="Principle of Finance" data-price="360"
+                            data-image="https://assets.openstax.org/oscms-prodcms/media/documents/principles.marketing.web.card.svg">
+                            Add to Cart
+                        </div><br>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4 cse row9 cse-row-2">
+                    <div class="col col-4">
+                        <img src="https://assets.openstax.org/oscms-prodcms/media/documents/introduction_to_business.svg"
+                            alt="Book 2" class="img-fluid" id="cse-img">
+                    </div>
+                    <div class="col cse col-8">
+                        <a href="./introtobus.html">
+                            <h2>Introduction to business</h2><br>
+                            Introduction to business covers the fundamental concepts and principles that underpin the
+                            operation
+                            and
+                            management of organizations. It explores various aspects, including the types of businesses,
+                            their
+                            structures, and the economic environment in which they operate.<br>
+                            <span class="price">PRICE:</span><b><i
+                                    class="fa-solid fa-indian-rupee-sign"></i>350</b></mark><br>
+                        </a>
+                        <p
+                            style="background-color: rgba(118, 118, 145, 0.267);border:2px solid white;border-radius: 5px;width:150px;text-align: center; margin-top: 20px;">
+                            free delivery</p>
+                        <div id="reviews">
+                            <p
+                                style="background-color:green ;color:white;width:60px;border:2px solid white;border-radius: 10px;text-align: center;">
+                                3.8<i class="fa-solid fa-star" id="star"></i></p>
+                            <p style="color: gray;font-size: 0.70rem;">5967 Reviews</p>
+                        </div>
+                        <div class="cart-btn" data-id="cse2" data-title="Business Ethics" data-price="350"
+                            data-image=https://assets.openstax.org/oscms-prodcms/media/documents/introduction_to_business.svg">
+                            Add to Cart
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            <script>
+                if (!localStorage.getItem('cart')) {
+                    localStorage.setItem('cart', JSON.stringify([]));
+                }
+
+                function addToCart(id, title, price, image) {
+                    const cart = JSON.parse(localStorage.getItem('cart'));
+                    cart.push({ id, title, price, image });
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    alert('Item has been added to cart!!');
+                }
+
+                const addToCartButtons = document.querySelectorAll('.cart-btn');
+                addToCartButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const id = button.getAttribute('data-id');
+                        const title = button.getAttribute('data-title');
+                        const price = parseFloat(button.getAttribute('data-price'));
+                        const image = button.getAttribute('data-image');
+                        addToCart(id, title, price, image);
+                    });
+                });
+
+            </script>
+
+</body>
+
+</html>

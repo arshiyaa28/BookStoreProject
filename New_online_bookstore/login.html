@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Online Bookstore</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #333;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .login-form {
+            width: 40%;
+        }
+
+        .login-form h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .login-form label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        .login-form button {
+            background-color: #007BFF;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+        }
+
+        .login-form button:hover {
+            background-color: #0056b3;
+        }
+
+        .login-form p {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .login-form a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        .login-form a:hover {
+            text-decoration: underline;
+        }
+
+        .gif-container {
+            width: 60%;
+        }
+
+        .login-gif {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .login-container{
+            animation:box 2s 1 ease-in-out
+        }
+        @keyframes box{
+            0%{
+                transform: scale(0.85);
+            }
+            90%{
+                transform: scale(1.1);
+            }
+            100%{
+                transform: scale(1);
+            }
+        }
+        @media (max-width:705px){
+            .login-container{
+                width:80%
+            }
+            .login-gif{
+                height: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="./index.html"><h5 style="position: relative;left: 0px;margin-top: 10px;"><button style="background-color: #22333b;color: white;opacity: 0.85;width:100px;border-radius: 10px;">Back</button></h5></a>
+    <header>
+        <h1>Login Here!!</h1>
+        <p>Welcome back! Please enter your credentials to access your account.</p>
+    </header>
+    <div class="login-container">
+        <div class="login-form">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label for="name">Username:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+                <button type="submit">Login</button>
+
+                <p>Don't have an account? <a href="./sign_up.html" id="showSignUp">Sign up</a></p>
+            </form>
+        </div>
+
+        <div class="gif-container">
+            <img src="https://img.freepik.com/premium-photo/man-illustration-sitting-office-desk-working-with-computer-white-background_1159984-1073.jpg" alt="Book" class="login-gif" height="500px">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Online Bookstore. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Store user data in localStorage for sign-up
+        function signUpUser(email, password) {
+            let allSignUpDataArray = JSON.parse(localStorage.getItem("signupData")) || [];
+            // Check if email already exists
+            if (allSignUpDataArray.some(user => user.email === email)) {
+                // Redirect to index.html if email exists
+                window.location.href = "index.html";
+                return false;
+            }
+            // Store new user data
+            // allSignUpDataArray.push({ email, password });
+            // localStorage.setItem("signupData", JSON.stringify(allSignUpDataArray));
+            // alert("Sign up successful! You can now log in.");
+            // return true;
+        }
+
+        // Validate login credentials from localStorage
+        function validateUser(username, password) {
+            let isValid = false;
+            let allSignUpDataArray = JSON.parse(localStorage.getItem("signupData")) || [];
+            for (let i = 0; i < allSignUpDataArray.length; i++) {
+                let user = allSignUpDataArray[i];
+                if (user.email === username && user.password === password) {
+                    isValid = true;
+                }
+            }
+            return isValid;
+        }
+
+        // Sign-Up form submission handler
+        const loginFormElement = document.getElementById("loginForm");
+        loginFormElement.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let formData = new FormData(e.target);
+            let enteredName = formData.get("name");
+            let enteredEmail = formData.get("email");
+            let enteredPassword = formData.get("password");
+            let enteredConfirmPassword = formData.get("confirmPassword");
+
+            // Check if password and confirm password match
+            if (enteredPassword !== enteredConfirmPassword) {
+                alert("Passwords do not match. Please try again.");
+                return;
+            }
+
+            // Call sign-up function to store user data
+            signUpUser(enteredEmail, enteredPassword);
+
+            // Validate login credentials
+            let isValid = validateUser(enteredEmail, enteredPassword);
+            if (isValid) {
+                alert("Login successful!Redirecting to Home Page...");
+                // Redirect to homepage or another page
+                window.location.href = "./index.html?username=" + enteredEmail;}
+            //  else {
+            //     alert("Invalid username or password. Please try again.");
+            // }
+        });
+    </script>
+</body>
+
+</html>
